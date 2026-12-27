@@ -20,37 +20,27 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
-      - name: Assemble site and inject CARTO API key
+      - name: Set up Node.js
+        uses: actions/setup-node@v7
+        with:
+          node-version: "24"
+          cache: npm
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Build static site and inject CARTO API key
         env:
           CARTO_API_KEY: ${{ secrets.CARTO_API_KEY }}
-        run: |
-          mkdir -p _site
-          cp index.html _site/
-          cp -r images _site/
-          python3 - <<'EOF'
-          import os
-          from pathlib import Path
-
-          api_key = os.environ.get("CARTO_API_KEY", "").strip()
-          if not api_key:
-              raise SystemExit("Error: CARTO_API_KEY repository secret is not set.")
-
-          index_path = Path("_site/index.html")
-          html = index_path.read_text(encoding="utf-8")
-          placeholder = "__CARTO_API_KEY__"
-          if placeholder not in html:
-              raise SystemExit(f"Error: placeholder {placeholder} not found in index.html.")
-
-          index_path.write_text(html.replace(placeholder, api_key, 1), encoding="utf-8")
-          EOF
+        run: npm run build
 
       - name: Configure GitHub Pages
-        uses: actions/configure-pages@v5
+        uses: actions/configure-pages@v6
 
       - name: Upload Pages artifact
-        uses: actions/upload-pages-artifact@v3
+        uses: actions/upload-pages-artifact@v5
         with:
           path: _site
 
@@ -63,4 +53,4 @@ jobs:
     steps:
       - name: Deploy to GitHub Pages
         id: deployment
-        uses: actions/deploy-pages@v4
+        uses: actions/deploy-pages@v5

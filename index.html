@@ -1,119 +1,45 @@
 <!DOCTYPE html>
-<html lang="en" class="scroll-smooth">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Paul F. Costa | WWII Service Record</title>
-    <meta name="description" content="Historical service record of Paul F. Costa, U.S. Army 1943-1945.">
-    
-    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin=""/>
-    
-    <script src="https://cdn.tailwindcss.com"></script>
-    
+    <meta name="description" content="Historical WWII service record of Paul F. Costa, U.S. Army (1943–1945) — 8th Air Force and 7th Army.">
+
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='10' fill='%231e293b'/%3E%3Crect x='4' y='4' width='56' height='56' rx='7' fill='none' stroke='%23b38b4d' stroke-width='3'/%3E%3Cpath d='M32 14l4.8 11.4 12.2 1.1-9.2 8.1 2.7 12-10.5-6.3-10.5 6.3 2.7-12-9.2-8.1 12.2-1.1z' fill='%23b38b4d'/%3E%3C/svg%3E">
+
+    <meta property="og:type" content="website">
+    <meta property="og:title" content="Paul F. Costa | WWII Service Record (1943–1945)">
+    <meta property="og:description" content="Interactive map, service chronology, and military decorations of Paul F. Costa, U.S. Army 8th Air Force and 7th Army.">
+    <meta property="og:url" content="https://anthonysic-builder.github.io/">
+    <meta property="og:image" content="https://anthonysic-builder.github.io/images/paul-costa.jpg">
+    <meta name="twitter:card" content="summary_large_image">
+
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css" crossorigin="">
     <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Courier+Prime:wght@400;700&family=Merriweather:wght@300;400;700;900&family=Open+Sans:wght@400;600&display=swap" rel="stylesheet">
-
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    colors: {
-                        'paper': '#f4f1ea',
-                        'paper-dark': '#e5e0d4',
-                        'od-green': '#4b5320',
-                        'navy-dark': '#1e293b',
-                        'brass': '#b38b4d',
-                        'ink': '#2c2c2c',
-                        'archive-note-bg': '#fcfbf7', 
-                    },
-                    fontFamily: {
-                        'serif': ['Merriweather', 'serif'],
-                        'sans': ['Open Sans', 'sans-serif'],
-                        'mono': ['Courier Prime', 'monospace'],
-                    },
-                    boxShadow: {
-                        'card': '0 10px 15px -3px rgba(0, 0, 0, 0.1), 0 4px 6px -2px rgba(0, 0, 0, 0.05)',
-                        'photo': '0 20px 25px -5px rgba(0, 0, 0, 0.2), 0 10px 10px -5px rgba(0, 0, 0, 0.04)',
-                        'medal': '0 4px 6px rgba(0, 0, 0, 0.3)',
-                    },
-                    animation: {
-                        'pulse-slow': 'pulse 3s cubic-bezier(0.4, 0, 0.6, 1) infinite',
-                    }
-                }
-            }
-        }
-    </script>
-
-    <style>
-        body { background-color: #f4f1ea; color: #2c2c2c; }
-        
-        /* Photo Frame Style */
-        .photo-frame {
-            background-color: white;
-            padding: 12px;
-            box-shadow: 0 10px 30px rgba(0,0,0,0.15);
-            transition: transform 0.3s ease, box-shadow 0.3s ease;
-            transform: rotate(0deg);
-        }
-        .photo-frame:hover { 
-            transform: scale(1.02); 
-            box-shadow: 0 20px 40px rgba(0,0,0,0.2);
-        }
-
-        /* Timeline Vertical Line */
-        .timeline-line {
-            background-image: linear-gradient(#b38b4d 50%, rgba(255,255,255,0) 0%);
-            background-position: center;
-            background-size: 2px 30px;
-            background-repeat: repeat-y;
-            width: 2px;
-        }
-
-        /* Scroll Reveal Animation */
-        .reveal { opacity: 0; transform: translateY(30px); transition: all 0.8s cubic-bezier(0.5, 0, 0, 1); }
-        .reveal.active { opacity: 1; transform: translateY(0); }
-
-        /* Vintage Map Effect */
-        .vintage-map .leaflet-layer { filter: grayscale(100%) sepia(20%) contrast(95%); transition: filter 0.5s ease; }
-        .vintage-map:hover .leaflet-layer { filter: grayscale(0%) sepia(0%); }
-
-        /* Custom Map Markers */
-        .number-icon {
-            display: flex; align-items: center; justify-content: center;
-            background-color: #1e293b; color: #b38b4d; border: 2px solid #b38b4d;
-            border-radius: 50%; font-family: 'Courier Prime', monospace;
-            font-weight: bold; font-size: 14px; box-shadow: 2px 2px 5px rgba(0,0,0,0.3);
-            transition: transform 0.2s ease;
-        }
-        .number-icon:hover {
-            transform: scale(1.1);
-            background-color: #b38b4d;
-            color: #1e293b;
-            cursor: pointer;
-        }
-        
-        /* Map Popup Styling */
-        .leaflet-popup-content-wrapper { background: #f4f1ea; border-radius: 2px; border: 2px solid #b38b4d; padding: 0; box-shadow: 4px 4px 0px rgba(0,0,0,0.2); }
-        .leaflet-popup-content { margin: 12px; font-family: 'Open Sans', sans-serif; }
-        .leaflet-popup-tip { background: #b38b4d; }
-    </style>
+    <link rel="stylesheet" href="styles.css">
 </head>
 <body class="antialiased font-sans">
 
-    <nav class="fixed top-0 w-full bg-navy-dark/95 backdrop-blur-sm text-paper z-50 border-b-4 border-brass shadow-lg">
+    <a href="#main-content" class="skip-link visually-hidden">Skip to main content</a>
+
+    <nav aria-label="Primary" class="fixed top-0 w-full bg-navy-dark/95 backdrop-blur-sm text-paper z-50 border-b-4 border-brass shadow-lg">
         <div class="container mx-auto px-6 h-16 flex justify-between items-center">
             <span class="font-mono text-sm tracking-[0.2em] uppercase text-brass font-bold">Official File: Paul F. Costa</span>
-            <div class="hidden md:flex space-x-8 text-sm font-semibold tracking-wide uppercase">
-                <a href="#overview" class="hover:text-brass transition-colors duration-200">Overview</a>
-                <a href="#timeline" class="hover:text-brass transition-colors duration-200">Timeline</a>
-                <a href="#awards" class="hover:text-brass transition-colors duration-200">Decorations</a>
-            </div>
+            <ul class="hidden md:flex space-x-8 text-sm font-semibold tracking-wide uppercase">
+                <li><a href="#overview" class="hover:text-brass transition-colors duration-200">Overview</a></li>
+                <li><a href="#service-map" class="hover:text-brass transition-colors duration-200">Map</a></li>
+                <li><a href="#timeline" class="hover:text-brass transition-colors duration-200">Timeline</a></li>
+                <li><a href="#awards" class="hover:text-brass transition-colors duration-200">Decorations</a></li>
+            </ul>
         </div>
     </nav>
 
     <header class="bg-navy-dark text-paper pt-28 md:pt-40 pb-32 relative overflow-hidden border-b-8 border-brass">
-        <div class="absolute inset-0 opacity-5 bg-[url('https://www.transparenttextures.com/patterns/stardust.png')]"></div>
-        
+        <div class="absolute inset-0 opacity-15 hero-grain" aria-hidden="true"></div>
+
         <div class="container mx-auto px-4 text-center relative z-10 reveal active">
             <p class="font-mono text-brass mb-4 tracking-[0.2em] text-xs uppercase font-bold">United States Army • World War II</p>
             <h1 class="text-4xl md:text-7xl font-black mb-4 tracking-tight font-serif text-white leading-tight">Paul F. Costa</h1>
@@ -123,42 +49,42 @@
 
             <div class="flex flex-col md:flex-row items-center justify-center gap-8 md:gap-16">
                 <div class="group hidden md:flex flex-col items-center w-64 transition duration-500 hover:-translate-y-1">
-                     <img src="images/8th-af.png" alt="8th Air Force Patch" class="h-40 w-auto drop-shadow-2xl filter brightness-90 hover:brightness-100 transition">
-                     <div class="mt-4 text-center">
-                         <p class="text-xs text-brass font-bold font-mono uppercase tracking-widest">8th Air Force</p>
-                         <p class="text-[10px] text-gray-400 font-serif italic mt-1">"The Mighty Eighth"</p>
-                     </div>
+                    <img src="images/8th-af.png" alt="8th Air Force Patch" width="1000" height="968" class="h-40 w-auto drop-shadow-2xl filter brightness-90 hover:brightness-100 transition">
+                    <div class="mt-4 text-center">
+                        <p class="text-xs text-brass font-bold font-mono uppercase tracking-widest">8th Air Force</p>
+                        <p class="text-[10px] text-gray-400 font-serif italic mt-1">"The Mighty Eighth"</p>
+                    </div>
                 </div>
 
                 <div class="photo-frame max-w-[260px] z-20 mx-auto">
-                    <img src="images/paul-costa.jpg" alt="Paul Costa in Uniform" class="w-full h-auto filter sepia-[.10] contrast-110 grayscale-[.1]">
+                    <img src="images/paul-costa.jpg" alt="Paul F. Costa in U.S. Army uniform" width="745" height="1004" fetchpriority="high" class="w-full h-auto filter sepia-[.10] contrast-110 grayscale-[.1]">
                 </div>
 
                 <div class="group hidden md:flex flex-col items-center w-64 transition duration-500 hover:-translate-y-1">
-                     <img src="images/7th-army.png" alt="7th Army Patch" class="h-40 w-auto object-contain drop-shadow-2xl filter brightness-90 hover:brightness-100 transition">
-                     <div class="mt-4 text-center">
-                         <p class="text-xs text-brass font-bold font-mono uppercase tracking-widest">7th Army</p>
-                         <p class="text-[10px] text-gray-400 font-serif italic mt-1">"Seven Steps to Hell"</p>
-                     </div>
+                    <img src="images/7th-army.png" alt="7th Army Patch" width="572" height="323" class="h-40 w-auto object-contain drop-shadow-2xl filter brightness-90 hover:brightness-100 transition">
+                    <div class="mt-4 text-center">
+                        <p class="text-xs text-brass font-bold font-mono uppercase tracking-widest">7th Army</p>
+                        <p class="text-[10px] text-gray-400 font-serif italic mt-1">"Seven Steps to Hell"</p>
+                    </div>
                 </div>
             </div>
 
             <div class="flex md:hidden justify-center gap-8 mt-10 opacity-90">
-                 <div class="flex flex-col items-center w-36">
-                     <img src="images/8th-af.png" alt="8th Air Force Patch" class="h-24 w-auto">
-                     <div class="mt-3 text-center">
-                         <p class="text-[10px] text-brass font-bold font-mono uppercase tracking-widest">8th Air Force</p>
-                         <p class="text-[9px] text-gray-400 font-serif italic">"The Mighty Eighth"</p>
-                     </div>
-                 </div>
-                 
-                 <div class="flex flex-col items-center w-36">
-                     <img src="images/7th-army.png" alt="7th Army Patch" class="h-24 w-auto object-contain">
-                     <div class="mt-3 text-center">
-                         <p class="text-[10px] text-brass font-bold font-mono uppercase tracking-widest">7th Army</p>
-                         <p class="text-[9px] text-gray-400 font-serif italic">"Seven Steps to Hell"</p>
-                     </div>
-                 </div>
+                <div class="flex flex-col items-center w-36">
+                    <img src="images/8th-af.png" alt="8th Air Force Patch" width="1000" height="968" class="h-24 w-auto">
+                    <div class="mt-3 text-center">
+                        <p class="text-[10px] text-brass font-bold font-mono uppercase tracking-widest">8th Air Force</p>
+                        <p class="text-[9px] text-gray-400 font-serif italic">"The Mighty Eighth"</p>
+                    </div>
+                </div>
+
+                <div class="flex flex-col items-center w-36">
+                    <img src="images/7th-army.png" alt="7th Army Patch" width="572" height="323" class="h-24 w-auto object-contain">
+                    <div class="mt-3 text-center">
+                        <p class="text-[10px] text-brass font-bold font-mono uppercase tracking-widest">7th Army</p>
+                        <p class="text-[9px] text-gray-400 font-serif italic">"Seven Steps to Hell"</p>
+                    </div>
+                </div>
             </div>
 
             <div class="mt-16 flex justify-center">
@@ -169,278 +95,425 @@
         </div>
     </header>
 
-    <section id="overview" class="py-24 bg-paper">
-        <div class="container mx-auto px-6 max-w-3xl text-center reveal">
-            <div class="w-20 h-1.5 bg-brass mx-auto mb-10"></div>
-            <h2 class="text-3xl font-bold text-ink mb-12 font-serif">Historical Overview</h2>
-            <div class="prose prose-lg mx-auto text-gray-800 leading-relaxed text-left md:text-justify">
-                <p class="mb-6">
-                    The World War II service of <span class="font-bold text-od-green">Paul Costa</span> spans two distinct phases of the European conflict. Entering active service in March 1943 at 19 years old, he first served as a heavy vehicle operator with the <strong>52nd Station Complement Squadron (8th Air Force)</strong>, based at Watton, England. For over a year, he drove supply convoys from England to Scotland, which were essential to the strategic bombing campaign.
-                </p>
-                <p class="mb-6">
-                    In October 1944, he deployed to <strong>France</strong> with the <strong>19th Mobile Repair & Reclamation Squadron</strong>, supporting forward airfields at Coulommiers and Valenciennes before returning to England to continue logistical support duties during the Battle of the Bulge.
-                </p>
-                <p>
-                    In early 1945, responding to critical manpower needs, he transferred to the Ground Forces. After retraining as a combat engineer in Tidworth, England, he joined the <strong>257th Engineer Combat Battalion <span class="font-black text-ink">(7th Army)</span></strong> in Wassertrüdingen, Germany. He served through V-E Day and the subsequent occupation, utilizing his logistics skills to assist in the reconstruction of the American Occupation Zone in Nördlingen and Sulzbach.
-                </p>
-            </div>
-        </div>
-    </section>
-
-    <section class="bg-paper-dark border-y border-gray-300 shadow-inner relative">
-        <div class="absolute top-0 left-0 bg-paper z-10 px-4 py-2 border-br-lg rounded-br shadow-md border-r border-b border-gray-300 flex items-center gap-2">
-             <div class="w-2 h-2 rounded-full bg-brass animate-pulse-slow"></div>
-             <span class="font-mono text-xs font-bold text-gray-500 uppercase">Interactive Map: Click markers for details</span>
-        </div>
-        <div class="w-full h-[400px] md:h-[600px] vintage-map z-0" id="map-container">
-            <div id="map" class="h-full w-full"></div>
-        </div>
-    </section>
-
-    <section id="timeline" class="py-24 bg-paper">
-        <div class="container mx-auto px-4 max-w-6xl">
-            <div class="text-center mb-20 reveal">
-                <h2 class="text-4xl font-bold text-ink font-serif mb-3">Service Chronology</h2>
-                <p class="font-mono text-xs text-gray-500 uppercase tracking-widest">Source: Morning Reports & WD AGO Form 100</p>
-            </div>
-            
-            <div class="relative">
-                <div class="timeline-line absolute left-4 md:left-1/2 top-0 bottom-0 transform md:-translate-x-1/2 bg-gray-300"></div>
-
-                <div class="relative mb-24 md:grid md:grid-cols-2 md:gap-16 items-center reveal group">
-                    <div class="absolute left-4 md:left-1/2 w-5 h-5 bg-paper border-4 border-navy-dark rounded-full transform -translate-x-1/2 z-10 shadow-md group-hover:scale-125 transition duration-300"></div>
-                    <div class="pl-12 md:pl-0 md:text-right mb-4 md:mb-0">
-                        <h3 class="text-2xl font-bold text-ink font-mono">Summer 1943</h3>
-                        <span class="inline-block bg-blue-100 text-blue-800 text-[10px] font-bold px-2 py-1 uppercase rounded mt-2 font-mono tracking-wide">Induction & Training</span>
-                    </div>
-                    <div class="pl-12 md:pl-0">
-                        <div class="bg-white p-8 shadow-card border border-gray-200 border-l-4 border-l-blue-800 hover:shadow-xl transition-all duration-300 relative">
-                            <h4 class="font-bold text-xl mb-2 text-ink font-serif">Camp Lee, VA & Greenville AAB, SC</h4>
-                            <p class="text-gray-600 text-sm leading-relaxed">Inducted at Camp Lee, VA (22 Mar 43). Completed Quartermaster basic training before transferring to <strong>Greenville Army Air Base</strong> (31 Jul 43) for specialist Firefighter/Driver schools in preparation for overseas deployment.</p>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="relative mb-24 md:grid md:grid-cols-2 md:gap-16 items-center reveal group">
-                    <div class="absolute left-4 md:left-1/2 w-5 h-5 bg-paper border-4 border-brass rounded-full transform -translate-x-1/2 z-10 shadow-md group-hover:scale-125 transition duration-300"></div>
-                    
-                    <div class="pl-12 md:pl-0 mb-4 md:mb-0 md:col-start-2 md:row-start-1">
-                         <h3 class="text-2xl font-bold text-ink font-mono">Jan 1944</h3>
-                         <span class="inline-block bg-amber-100 text-amber-800 text-[10px] font-bold px-2 py-1 uppercase rounded mt-2 font-mono tracking-wide">Depot Logistics</span>
-                    </div>
-
-                    <div class="pl-12 md:pl-0 md:text-right md:col-start-1 md:row-start-1">
-                         <div class="bg-white p-8 shadow-card border border-gray-200 border-r-4 border-r-yellow-600 hover:shadow-xl transition-all duration-300">
-                            <h4 class="font-bold text-xl mb-2 text-ink font-serif">Watton, England</h4>
-                            <p class="text-gray-600 text-sm leading-relaxed">Assigned to <strong>52nd Station Comp. Sq</strong> (3rd Strategic Air Depot). Executed regular long-haul convoy missions from ports in Scotland to airfields in East Anglia, hauling rations, aircraft engines, and munitions to sustain the 8th Air Force bombing campaign.</p>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="relative mb-24 md:grid md:grid-cols-2 md:gap-16 items-center reveal group">
-                    <div class="absolute left-4 md:left-1/2 w-5 h-5 bg-paper border-4 border-blue-600 rounded-full transform -translate-x-1/2 z-10 shadow-md group-hover:scale-125 transition duration-300"></div>
-                    <div class="pl-12 md:pl-0 md:text-right mb-4 md:mb-0">
-                        <h3 class="text-2xl font-bold text-ink font-mono">19 Oct 1944</h3>
-                        <span class="inline-block bg-blue-100 text-blue-800 text-[10px] font-bold px-2 py-1 uppercase rounded mt-2 font-mono tracking-wide">Mobile Repair</span>
-                    </div>
-                    <div class="pl-12 md:pl-0">
-                        <div class="bg-white p-8 shadow-card border border-gray-200 border-l-4 border-l-blue-600 hover:shadow-xl transition-all duration-300">
-                            <h4 class="font-bold text-xl mb-2 text-ink font-serif">Coulommiers & Valenciennes, France</h4>
-                            <p class="text-gray-600 text-sm leading-relaxed">Transferred from the 52nd Station Complement Sq to the <strong>19th Mobile Repair & Reclamation Squadron</strong> at <strong>Airstrip B-58 (Coulommiers)</strong>. Supported the salvage and repair of aircraft near the front lines before moving to Valenciennes (A-83).</p>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="relative mb-24 md:grid md:grid-cols-2 md:gap-16 items-center reveal group">
-                    <div class="absolute left-4 md:left-1/2 w-5 h-5 bg-paper border-4 border-indigo-500 rounded-full transform -translate-x-1/2 z-10 shadow-md group-hover:scale-125 transition duration-300"></div>
-                    <div class="pl-12 md:pl-0 mb-4 md:mb-0 md:col-start-2 md:row-start-1">
-                         <h3 class="text-2xl font-bold text-ink font-mono">Nov 1944</h3>
-                         <span class="inline-block bg-indigo-100 text-indigo-800 text-[10px] font-bold px-2 py-1 uppercase rounded mt-2 font-mono tracking-wide">Supply Surge</span>
-                    </div>
-                    <div class="pl-12 md:pl-0 md:text-right md:col-start-1 md:row-start-1">
-                         <div class="bg-white p-8 shadow-card border border-gray-200 border-r-4 border-r-indigo-500 hover:shadow-xl transition-all duration-300">
-                            <h4 class="font-bold text-xl mb-2 text-ink font-serif">Watton, England</h4>
-                            <p class="text-gray-600 text-sm leading-relaxed">Returned to the 52nd Station Comp Sq (18 Nov 44). Resumed critical logistics driving duties at the depot during the massive supply surge required for the Battle of the Bulge. Took a brief 7-day furlough (26 Dec 44) before returning to duty.</p>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="relative mb-24 md:grid md:grid-cols-2 md:gap-16 items-center reveal group">
-                    <div class="absolute left-4 md:left-1/2 w-5 h-5 bg-paper border-4 border-orange-500 rounded-full transform -translate-x-1/2 z-10 shadow-md group-hover:scale-125 transition duration-300"></div>
-                    <div class="pl-12 md:pl-0 md:text-right mb-4 md:mb-0">
-                        <h3 class="text-2xl font-bold text-ink font-mono">Feb 1945</h3>
-                        <span class="inline-block bg-orange-100 text-orange-800 text-[10px] font-bold px-2 py-1 uppercase rounded mt-2 font-mono tracking-wide">Infantry Conversion</span>
-                    </div>
-                    <div class="pl-12 md:pl-0">
-                        <div class="bg-white p-8 shadow-card border border-gray-200 border-l-4 border-l-orange-500 hover:shadow-xl transition-all duration-300">
-                            <h4 class="font-bold text-xl mb-2 text-ink font-serif">Tidworth, England</h4>
-                            <p class="text-gray-600 text-sm leading-relaxed">Officially transferred out of the Air Corps to the <strong>12th Reinforcement Depot</strong> (27 Feb 45). Underwent 6-8 weeks of intensive infantry and combat engineer retraining to address critical manpower shortages in the Ground Forces.</p>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="relative mb-24 md:grid md:grid-cols-2 md:gap-16 items-center reveal group">
-                    <div class="absolute left-4 md:left-1/2 w-5 h-5 bg-paper border-4 border-red-700 rounded-full transform -translate-x-1/2 z-10 shadow-md group-hover:scale-125 transition duration-300"></div>
-                    <div class="pl-12 md:pl-0 mb-4 md:mb-0 md:col-start-2 md:row-start-1">
-                         <h3 class="text-2xl font-bold text-ink font-mono">03 May 1945</h3>
-                         <span class="inline-block bg-red-100 text-red-800 text-[10px] font-bold px-2 py-1 uppercase rounded mt-2 font-mono tracking-wide">Combat Engineers</span>
-                    </div>
-                    <div class="pl-12 md:pl-0 md:text-right md:col-start-1 md:row-start-1">
-                         <div class="bg-white p-8 shadow-card border border-gray-200 border-l-4 border-r-4 border-r-red-700 hover:shadow-xl transition-all duration-300">
-                            <h4 class="font-bold text-xl mb-2 text-ink font-serif">Wassertrüdingen, Germany</h4>
-                            <p class="text-gray-600 text-sm leading-relaxed">Staged at Thaon, France before joining the <strong>257th Engineer Combat Battalion</strong> in the field just days before V-E Day. Transitioned immediately into disarmament and occupation duties.</p>
-                        </div>
-                    </div>
-                </div>
-
-                <div class="relative mb-24 md:grid md:grid-cols-2 md:gap-16 items-center reveal group">
-                    <div class="absolute left-4 md:left-1/2 w-5 h-5 bg-paper border-4 border-od-green rounded-full transform -translate-x-1/2 z-10 shadow-md group-hover:scale-125 transition duration-300"></div>
-                    <div class="pl-12 md:pl-0 md:text-right mb-4 md:mb-0">
-                        <h3 class="text-2xl font-bold text-ink font-mono">Summer 1945</h3>
-                        <span class="inline-block bg-green-100 text-green-900 text-[10px] font-bold px-2 py-1 uppercase rounded mt-2 font-mono tracking-wide">Occupation & Victory</span>
-                    </div>
-                    <div class="pl-12 md:pl-0">
-                        <div class="bg-white p-8 shadow-card border border-gray-200 border-l-4 border-l-green-700 hover:shadow-xl transition-all duration-300">
-                            <h4 class="font-bold text-xl mb-2 text-ink font-serif">Nördlingen & Sulzbach, Germany</h4>
-                            <p class="text-gray-600 text-sm leading-relaxed">Engaged in reconstruction duties (repairing bridges/clearing rubble) and policing the American Occupation Zone. Took "Victory Leave" to England in June before returning to Sulzbach to await discharge processing.</p>
-                        </div>
-                    </div>
-                </div>
-                
-                 <div class="relative mb-4 md:grid md:grid-cols-2 md:gap-16 items-center reveal group">
-                    <div class="absolute left-4 md:left-1/2 w-5 h-5 bg-gray-800 rounded-full transform -translate-x-1/2 z-10"></div>
-                    <div class="pl-12 md:pl-0 mb-4 md:mb-0 md:col-start-2 md:row-start-1">
-                         <h3 class="text-2xl font-bold text-ink font-mono">16 Nov 1945</h3>
-                         <span class="inline-block bg-gray-200 text-gray-700 text-[10px] font-bold px-2 py-1 uppercase rounded mt-2 font-mono tracking-wide">Separation</span>
-                    </div>
-                    <div class="pl-12 md:pl-0 md:text-right md:col-start-1 md:row-start-1">
-                         <div class="bg-transparent border-r-4 border-gray-400 pr-6">
-                            <h4 class="font-bold text-xl mb-1 text-ink font-serif">Fort Belvoir, Virginia</h4>
-                            <p class="text-gray-600 text-sm italic">Honorably Discharged.</p>
-                        </div>
-                    </div>
+    <main id="main-content">
+        <section id="overview" class="py-24 bg-paper">
+            <div class="container mx-auto px-6 max-w-3xl text-center reveal">
+                <div class="w-20 h-1.5 bg-brass mx-auto mb-10" aria-hidden="true"></div>
+                <h2 class="text-3xl font-bold text-ink mb-12 font-serif">Historical Overview</h2>
+                <div class="text-lg mx-auto text-gray-800 leading-relaxed text-left md:text-justify">
+                    <p class="mb-6">
+                        The World War II service of <span class="font-bold text-od-green">Paul Costa</span> spans two distinct phases of the European conflict. Entering active service in March 1943 at 19 years old, he first served as a heavy vehicle operator with the <strong>52nd Station Complement Squadron (8th Air Force)</strong>, based at Watton, England. For over a year, he drove supply convoys from England to Scotland, which were essential to the strategic bombing campaign.
+                    </p>
+                    <p class="mb-6">
+                        In October 1944, he deployed to <strong>France</strong> with the <strong>19th Mobile Repair &amp; Reclamation Squadron</strong>, supporting forward airfields at Coulommiers and Valenciennes before returning to England to continue logistical support duties during the Battle of the Bulge.
+                    </p>
+                    <p>
+                        In early 1945, responding to critical manpower needs, he transferred to the Ground Forces. After retraining as a combat engineer in Tidworth, England, he joined the <strong>257th Engineer Combat Battalion <span class="font-black text-ink">(7th Army)</span></strong> in Wassertrüdingen, Germany. He served through V-E Day and the subsequent occupation, utilizing his logistics skills to assist in the reconstruction of the American Occupation Zone in Nördlingen and Sulzbach.
+                    </p>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <section id="awards" class="py-24 bg-paper-dark border-t border-gray-300">
-        <div class="container mx-auto px-4 max-w-7xl reveal">
-            <div class="text-center mb-16">
-                <h2 class="text-3xl font-bold text-ink font-serif mb-4">Awards & Decorations</h2>
-                <div class="w-24 h-1 bg-brass mx-auto mb-4"></div>
-                <p class="text-xs font-mono uppercase tracking-widest text-gray-500">Select any medal to view official criteria and service notes</p>
-            </div>
-
-            <div class="max-w-4xl mx-auto mb-16 reveal active">
-                <div class="bg-white p-4 md:p-6 rounded-sm shadow-card border-b-4 border-brass relative group">
-                    <div class="flex justify-center mb-4">
-                        <img src="images/costa_rackv3.jpg" alt="Complete Ribbon Rack" class="w-full h-auto object-contain max-h-32">
-                    </div>
-                    <div class="text-center">
-                         <h3 class="font-bold text-ink text-sm leading-tight font-serif">Full Ribbon Rack</h3>
-                    </div>
+        <section id="service-map" class="bg-paper-dark border-y border-gray-300 shadow-inner relative scroll-mt-16">
+            <div class="relative z-20 bg-paper border-b border-gray-300 px-4 py-3 flex flex-wrap items-center justify-between gap-3">
+                <div class="flex items-center gap-2">
+                    <span class="w-2 h-2 rounded-full bg-brass inline-block" aria-hidden="true"></span>
+                    <span class="font-mono text-xs font-bold text-gray-600 uppercase tracking-wide">Interactive Map: Click markers for details</span>
+                </div>
+                <div class="flex flex-wrap items-center gap-2" role="group" aria-label="Map region shortcuts">
+                    <button type="button" data-map-view="all" aria-pressed="true" class="map-view-btn px-3 py-1.5 text-xs font-mono font-bold uppercase tracking-wider rounded-sm border border-brass bg-navy-dark text-paper transition-colors cursor-pointer">
+                        Full Route
+                    </button>
+                    <button type="button" data-map-view="us" aria-pressed="false" class="map-view-btn px-3 py-1.5 text-xs font-mono font-bold uppercase tracking-wider rounded-sm border border-gray-300 bg-white text-ink hover:border-brass transition-colors cursor-pointer">
+                        U.S. Bases
+                    </button>
+                    <button type="button" data-map-view="europe" aria-pressed="false" class="map-view-btn px-3 py-1.5 text-xs font-mono font-bold uppercase tracking-wider rounded-sm border border-gray-300 bg-white text-ink hover:border-brass transition-colors cursor-pointer">
+                        European Theater
+                    </button>
                 </div>
             </div>
-            
-            <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4 md:gap-6">
-                <script>
-                    const renderCard = (id, img, title, subtitle, borderHover, imgClass = 'max-h-56', imgContainerHeight = 'h-64', wrapperClass = '') => {
-                        let subHtml = subtitle ? `<p class="text-[9px] uppercase tracking-wider text-gray-500 font-bold font-mono mt-3">${subtitle}</p>` : '';
-                        document.write(`
-                            <div onclick="openModal('${id}')" class="bg-white p-4 rounded-sm shadow-card cursor-pointer hover:shadow-xl hover:-translate-y-1 transition-all duration-300 group relative overflow-hidden border-b-4 border-transparent hover:${borderHover} ${wrapperClass}">
-                                <div class="absolute top-2 right-2 text-gray-300 group-hover:text-brass transition">
-                                    <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z" />
-                                    </svg>
-                                </div>
-                                <div class="flex flex-col h-full justify-start">
-                                    <div class="${imgContainerHeight} w-full flex items-start justify-center mb-0">
-                                        <img src="${img}" alt="${title}" class="${imgClass} w-auto drop-shadow-md filter contrast-110 object-contain h-full">
-                                    </div>
-                                    <div class="text-center pt-4">
-                                        <h3 class="font-bold text-ink text-xs md:text-sm leading-tight font-serif group-hover:text-brass transition-colors">${title}</h3>
-                                        ${subHtml}
-                                    </div>
-                                </div>
+            <div class="w-full h-[420px] md:h-[600px] vintage-map relative isolate z-10" id="map-container">
+                <div id="map" class="h-full w-full"></div>
+            </div>
+        </section>
+
+        <section id="timeline" class="py-24 bg-paper">
+            <div class="container mx-auto px-4 max-w-6xl">
+                <div class="text-center mb-20 reveal">
+                    <h2 class="text-4xl font-bold text-ink font-serif mb-3">Service Chronology</h2>
+                    <p class="font-mono text-xs text-gray-500 uppercase tracking-widest">Source: Morning Reports &amp; WD AGO Form 100</p>
+                </div>
+
+                <div class="relative">
+                    <div class="timeline-line absolute left-4 md:left-1/2 top-0 bottom-0 transform md:-translate-x-1/2 bg-gray-300" aria-hidden="true"></div>
+
+                    <div class="relative mb-24 md:grid md:grid-cols-2 md:gap-16 items-center reveal group">
+                        <div class="absolute left-4 md:left-1/2 w-5 h-5 bg-paper border-4 border-navy-dark rounded-full transform -translate-x-1/2 z-10 shadow-md group-hover:scale-125 transition duration-300" aria-hidden="true"></div>
+                        <div class="pl-12 md:pl-0 md:text-right mb-4 md:mb-0">
+                            <h3 class="text-2xl font-bold text-ink font-mono">Summer 1943</h3>
+                            <span class="inline-block bg-blue-100 text-blue-800 text-[10px] font-bold px-2 py-1 uppercase rounded mt-2 font-mono tracking-wide">Induction &amp; Training</span>
+                        </div>
+                        <div class="pl-12 md:pl-0">
+                            <div class="bg-white p-8 shadow-card border border-gray-200 border-l-4 border-l-blue-800 hover:shadow-xl transition-all duration-300 relative">
+                                <h4 class="font-bold text-xl mb-2 text-ink font-serif">Camp Lee, VA &amp; Greenville AAB, SC</h4>
+                                <p class="text-gray-600 text-sm leading-relaxed">Inducted at Camp Lee, VA (22 Mar 43). Completed Quartermaster basic training before transferring to <strong>Greenville Army Air Base</strong> (31 Jul 43) for specialist Firefighter/Driver schools in preparation for overseas deployment.</p>
+                                <button type="button" data-map-stop="1" class="mt-4 inline-flex items-center gap-1.5 text-xs font-mono font-bold uppercase tracking-wider text-navy-dark hover:text-brass transition-colors cursor-pointer">
+                                    View on Map <span aria-hidden="true">→</span>
+                                </button>
                             </div>
-                        `);
-                    };
-                </script>
+                        </div>
+                    </div>
 
-                <script>
-                    // UPDATED TITLES
-                    renderCard('goodconduct', 'images/gc_medal.png', 'Good Conduct Medal', '', 'border-red-800');
-                    renderCard('americancampaign', 'images/ac_medal.png', 'American Campaign Medal', '', 'border-blue-400');
-                    renderCard('eame', 'images/eame_medalv2.png', 'European–African–Middle Eastern Campaign Medal', '2 Battle Stars', 'border-yellow-600');
-                    renderCard('victory', 'images/wwii_medal.png', 'WWII Victory Medal', '', 'border-red-600');
-                    renderCard('occupation', 'images/aoo.png', 'Army of Occupation Medal', 'Germany Clasp', 'border-black');
-                    
-                    renderCard('mua', 'images/mua.jpeg', 'Meritorious Service Unit Plaque', '257th Engineers', 'border-red-600', 'max-h-24', 'h-32');
-                    
-                    // UPDATED TITLE: Added "Badge"
-                    renderCard('driver', 'images/driver.png', 'Driver & Mechanic Badge', 'Driver-W Bar', 'border-gray-500', 'max-h-24', 'h-32');
-                    
-                    renderCard('marksman', 'images/marksman.png', 'Marksman Badge', 'Rifle Bar', 'border-gray-500', 'max-h-24', 'h-32');
-                    renderCard('rupturedduck', 'images/ruptured_duck.png', 'WWII Honorable Discharge', 'Ruptured Duck', 'border-brass', 'max-h-24', 'h-32');
-                    
-                    // UPDATED SIZE: Increased to max-h-24
-                    renderCard('overseasbars', 'images/overseas_bar.png', 'Overseas Service Bars', '3 Bars', 'border-od-green', 'max-h-24', 'h-32'); 
-                </script>
+                    <div class="relative mb-24 md:grid md:grid-cols-2 md:gap-16 items-center reveal group">
+                        <div class="absolute left-4 md:left-1/2 w-5 h-5 bg-paper border-4 border-brass rounded-full transform -translate-x-1/2 z-10 shadow-md group-hover:scale-125 transition duration-300" aria-hidden="true"></div>
+                        <div class="pl-12 md:pl-0 mb-4 md:mb-0 md:col-start-2 md:row-start-1">
+                            <h3 class="text-2xl font-bold text-ink font-mono">Jan 1944</h3>
+                            <span class="inline-block bg-amber-100 text-amber-800 text-[10px] font-bold px-2 py-1 uppercase rounded mt-2 font-mono tracking-wide">Depot Logistics</span>
+                        </div>
+                        <div class="pl-12 md:pl-0 md:text-right md:col-start-1 md:row-start-1">
+                            <div class="bg-white p-8 shadow-card border border-gray-200 border-r-4 border-r-yellow-600 hover:shadow-xl transition-all duration-300">
+                                <h4 class="font-bold text-xl mb-2 text-ink font-serif">Watton, England</h4>
+                                <p class="text-gray-600 text-sm leading-relaxed">Assigned to <strong>52nd Station Comp. Sq</strong> (3rd Strategic Air Depot). Executed regular long-haul convoy missions from ports in Scotland to airfields in East Anglia, hauling rations, aircraft engines, and munitions to sustain the 8th Air Force bombing campaign.</p>
+                                <button type="button" data-map-stop="3" class="mt-4 inline-flex items-center gap-1.5 text-xs font-mono font-bold uppercase tracking-wider text-navy-dark hover:text-brass transition-colors cursor-pointer">
+                                    View on Map <span aria-hidden="true">→</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="relative mb-24 md:grid md:grid-cols-2 md:gap-16 items-center reveal group">
+                        <div class="absolute left-4 md:left-1/2 w-5 h-5 bg-paper border-4 border-blue-600 rounded-full transform -translate-x-1/2 z-10 shadow-md group-hover:scale-125 transition duration-300" aria-hidden="true"></div>
+                        <div class="pl-12 md:pl-0 md:text-right mb-4 md:mb-0">
+                            <h3 class="text-2xl font-bold text-ink font-mono">19 Oct 1944</h3>
+                            <span class="inline-block bg-blue-100 text-blue-800 text-[10px] font-bold px-2 py-1 uppercase rounded mt-2 font-mono tracking-wide">Mobile Repair</span>
+                        </div>
+                        <div class="pl-12 md:pl-0">
+                            <div class="bg-white p-8 shadow-card border border-gray-200 border-l-4 border-l-blue-600 hover:shadow-xl transition-all duration-300">
+                                <h4 class="font-bold text-xl mb-2 text-ink font-serif">Coulommiers &amp; Valenciennes, France</h4>
+                                <p class="text-gray-600 text-sm leading-relaxed">Transferred from the 52nd Station Complement Sq to the <strong>19th Mobile Repair &amp; Reclamation Squadron</strong> at <strong>Airstrip B-58 (Coulommiers)</strong>. Supported the salvage and repair of aircraft near the front lines before moving to Valenciennes (A-83).</p>
+                                <button type="button" data-map-stop="4" class="mt-4 inline-flex items-center gap-1.5 text-xs font-mono font-bold uppercase tracking-wider text-navy-dark hover:text-brass transition-colors cursor-pointer">
+                                    View on Map <span aria-hidden="true">→</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="relative mb-24 md:grid md:grid-cols-2 md:gap-16 items-center reveal group">
+                        <div class="absolute left-4 md:left-1/2 w-5 h-5 bg-paper border-4 border-indigo-500 rounded-full transform -translate-x-1/2 z-10 shadow-md group-hover:scale-125 transition duration-300" aria-hidden="true"></div>
+                        <div class="pl-12 md:pl-0 mb-4 md:mb-0 md:col-start-2 md:row-start-1">
+                            <h3 class="text-2xl font-bold text-ink font-mono">Nov 1944</h3>
+                            <span class="inline-block bg-indigo-100 text-indigo-800 text-[10px] font-bold px-2 py-1 uppercase rounded mt-2 font-mono tracking-wide">Supply Surge</span>
+                        </div>
+                        <div class="pl-12 md:pl-0 md:text-right md:col-start-1 md:row-start-1">
+                            <div class="bg-white p-8 shadow-card border border-gray-200 border-r-4 border-r-indigo-500 hover:shadow-xl transition-all duration-300">
+                                <h4 class="font-bold text-xl mb-2 text-ink font-serif">Watton, England</h4>
+                                <p class="text-gray-600 text-sm leading-relaxed">Returned to the 52nd Station Comp Sq (18 Nov 44). Resumed critical logistics driving duties at the depot during the massive supply surge required for the Battle of the Bulge. Took a brief 7-day furlough (26 Dec 44) before returning to duty.</p>
+                                <button type="button" data-map-stop="3" class="mt-4 inline-flex items-center gap-1.5 text-xs font-mono font-bold uppercase tracking-wider text-navy-dark hover:text-brass transition-colors cursor-pointer">
+                                    View on Map <span aria-hidden="true">→</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="relative mb-24 md:grid md:grid-cols-2 md:gap-16 items-center reveal group">
+                        <div class="absolute left-4 md:left-1/2 w-5 h-5 bg-paper border-4 border-orange-500 rounded-full transform -translate-x-1/2 z-10 shadow-md group-hover:scale-125 transition duration-300" aria-hidden="true"></div>
+                        <div class="pl-12 md:pl-0 md:text-right mb-4 md:mb-0">
+                            <h3 class="text-2xl font-bold text-ink font-mono">Feb 1945</h3>
+                            <span class="inline-block bg-orange-100 text-orange-800 text-[10px] font-bold px-2 py-1 uppercase rounded mt-2 font-mono tracking-wide">Infantry Conversion</span>
+                        </div>
+                        <div class="pl-12 md:pl-0">
+                            <div class="bg-white p-8 shadow-card border border-gray-200 border-l-4 border-l-orange-500 hover:shadow-xl transition-all duration-300">
+                                <h4 class="font-bold text-xl mb-2 text-ink font-serif">Tidworth, England</h4>
+                                <p class="text-gray-600 text-sm leading-relaxed">Officially transferred out of the Air Corps to the <strong>12th Reinforcement Depot</strong> (27 Feb 45). Underwent 6-8 weeks of intensive infantry and combat engineer retraining to address critical manpower shortages in the Ground Forces.</p>
+                                <button type="button" data-map-stop="6" class="mt-4 inline-flex items-center gap-1.5 text-xs font-mono font-bold uppercase tracking-wider text-navy-dark hover:text-brass transition-colors cursor-pointer">
+                                    View on Map <span aria-hidden="true">→</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="relative mb-24 md:grid md:grid-cols-2 md:gap-16 items-center reveal group">
+                        <div class="absolute left-4 md:left-1/2 w-5 h-5 bg-paper border-4 border-red-700 rounded-full transform -translate-x-1/2 z-10 shadow-md group-hover:scale-125 transition duration-300" aria-hidden="true"></div>
+                        <div class="pl-12 md:pl-0 mb-4 md:mb-0 md:col-start-2 md:row-start-1">
+                            <h3 class="text-2xl font-bold text-ink font-mono">03 May 1945</h3>
+                            <span class="inline-block bg-red-100 text-red-800 text-[10px] font-bold px-2 py-1 uppercase rounded mt-2 font-mono tracking-wide">Combat Engineers</span>
+                        </div>
+                        <div class="pl-12 md:pl-0 md:text-right md:col-start-1 md:row-start-1">
+                            <div class="bg-white p-8 shadow-card border border-gray-200 border-r-4 border-r-red-700 hover:shadow-xl transition-all duration-300">
+                                <h4 class="font-bold text-xl mb-2 text-ink font-serif">Wassertrüdingen, Germany</h4>
+                                <p class="text-gray-600 text-sm leading-relaxed">Staged at Thaon, France before joining the <strong>257th Engineer Combat Battalion</strong> in the field just days before V-E Day. Transitioned immediately into disarmament and occupation duties.</p>
+                                <button type="button" data-map-stop="8" class="mt-4 inline-flex items-center gap-1.5 text-xs font-mono font-bold uppercase tracking-wider text-navy-dark hover:text-brass transition-colors cursor-pointer">
+                                    View on Map <span aria-hidden="true">→</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="relative mb-24 md:grid md:grid-cols-2 md:gap-16 items-center reveal group">
+                        <div class="absolute left-4 md:left-1/2 w-5 h-5 bg-paper border-4 border-od-green rounded-full transform -translate-x-1/2 z-10 shadow-md group-hover:scale-125 transition duration-300" aria-hidden="true"></div>
+                        <div class="pl-12 md:pl-0 md:text-right mb-4 md:mb-0">
+                            <h3 class="text-2xl font-bold text-ink font-mono">Summer 1945</h3>
+                            <span class="inline-block bg-green-100 text-green-900 text-[10px] font-bold px-2 py-1 uppercase rounded mt-2 font-mono tracking-wide">Occupation &amp; Victory</span>
+                        </div>
+                        <div class="pl-12 md:pl-0">
+                            <div class="bg-white p-8 shadow-card border border-gray-200 border-l-4 border-l-green-700 hover:shadow-xl transition-all duration-300">
+                                <h4 class="font-bold text-xl mb-2 text-ink font-serif">Nördlingen &amp; Sulzbach, Germany</h4>
+                                <p class="text-gray-600 text-sm leading-relaxed">Engaged in reconstruction duties (repairing bridges/clearing rubble) and policing the American Occupation Zone. Took "Victory Leave" to England in June before returning to Sulzbach to await discharge processing.</p>
+                                <button type="button" data-map-stop="9" class="mt-4 inline-flex items-center gap-1.5 text-xs font-mono font-bold uppercase tracking-wider text-navy-dark hover:text-brass transition-colors cursor-pointer">
+                                    View on Map <span aria-hidden="true">→</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="relative mb-4 md:grid md:grid-cols-2 md:gap-16 items-center reveal group">
+                        <div class="absolute left-4 md:left-1/2 w-5 h-5 bg-gray-800 rounded-full transform -translate-x-1/2 z-10" aria-hidden="true"></div>
+                        <div class="pl-12 md:pl-0 mb-4 md:mb-0 md:col-start-2 md:row-start-1">
+                            <h3 class="text-2xl font-bold text-ink font-mono">16 Nov 1945</h3>
+                            <span class="inline-block bg-gray-200 text-gray-700 text-[10px] font-bold px-2 py-1 uppercase rounded mt-2 font-mono tracking-wide">Separation</span>
+                        </div>
+                        <div class="pl-12 md:pl-0 md:text-right md:col-start-1 md:row-start-1">
+                            <div class="bg-transparent border-r-4 border-gray-400 pr-6">
+                                <h4 class="font-bold text-xl mb-1 text-ink font-serif">Fort Belvoir, Virginia</h4>
+                                <p class="text-gray-600 text-sm italic">Honorably Discharged.</p>
+                                <button type="button" data-map-stop="11" class="mt-3 inline-flex items-center gap-1.5 text-xs font-mono font-bold uppercase tracking-wider text-navy-dark hover:text-brass transition-colors cursor-pointer">
+                                    View on Map <span aria-hidden="true">→</span>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
             </div>
-        </div>
-    </section>
+        </section>
+
+        <section id="awards" class="py-24 bg-paper-dark border-t border-gray-300">
+            <div class="container mx-auto px-4 max-w-7xl reveal">
+                <div class="text-center mb-16">
+                    <h2 class="text-3xl font-bold text-ink font-serif mb-4">Awards &amp; Decorations</h2>
+                    <div class="w-24 h-1 bg-brass mx-auto mb-4" aria-hidden="true"></div>
+                    <p class="text-xs font-mono uppercase tracking-widest text-gray-500">Select any medal to view official criteria and service notes</p>
+                </div>
+
+                <div class="max-w-4xl mx-auto mb-16">
+                    <div class="bg-white p-4 md:p-6 rounded-sm shadow-card border-b-4 border-brass relative group">
+                        <div class="flex justify-center mb-4">
+                            <img src="images/costa_rackv3.jpg" alt="Complete WWII Ribbon Rack for Paul F. Costa" width="672" height="122" loading="lazy" class="w-full h-auto object-contain max-h-32">
+                        </div>
+                        <div class="text-center">
+                            <h3 class="font-bold text-ink text-sm leading-tight font-serif">Full Ribbon Rack</h3>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="grid grid-cols-2 md:grid-cols-3 lg:grid-cols-5 gap-4 md:gap-6">
+                    <button type="button" data-award="goodconduct" class="award-card text-left bg-white p-4 rounded-sm shadow-card cursor-pointer hover:shadow-xl hover:-translate-y-1 transition-all duration-300 group relative overflow-hidden border-b-4 border-transparent hover:border-red-800">
+                        <span class="absolute top-2 right-2 text-gray-300 group-hover:text-brass transition" aria-hidden="true">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                        </span>
+                        <span class="flex flex-col h-full justify-start">
+                            <span class="h-64 w-full flex items-start justify-center">
+                                <img src="images/gc_medal.png" alt="Good Conduct Medal" width="112" height="237" loading="lazy" class="max-h-56 w-auto drop-shadow-md filter contrast-110 object-contain h-full">
+                            </span>
+                            <span class="text-center pt-4 block">
+                                <span class="block font-bold text-ink text-xs md:text-sm leading-tight font-serif group-hover:text-brass transition-colors">Good Conduct Medal</span>
+                            </span>
+                        </span>
+                    </button>
+
+                    <button type="button" data-award="americancampaign" class="award-card text-left bg-white p-4 rounded-sm shadow-card cursor-pointer hover:shadow-xl hover:-translate-y-1 transition-all duration-300 group relative overflow-hidden border-b-4 border-transparent hover:border-blue-400">
+                        <span class="absolute top-2 right-2 text-gray-300 group-hover:text-brass transition" aria-hidden="true">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                        </span>
+                        <span class="flex flex-col h-full justify-start">
+                            <span class="h-64 w-full flex items-start justify-center">
+                                <img src="images/ac_medal.png" alt="American Campaign Medal" width="112" height="237" loading="lazy" class="max-h-56 w-auto drop-shadow-md filter contrast-110 object-contain h-full">
+                            </span>
+                            <span class="text-center pt-4 block">
+                                <span class="block font-bold text-ink text-xs md:text-sm leading-tight font-serif group-hover:text-brass transition-colors">American Campaign Medal</span>
+                            </span>
+                        </span>
+                    </button>
+
+                    <button type="button" data-award="eame" class="award-card text-left bg-white p-4 rounded-sm shadow-card cursor-pointer hover:shadow-xl hover:-translate-y-1 transition-all duration-300 group relative overflow-hidden border-b-4 border-transparent hover:border-yellow-600">
+                        <span class="absolute top-2 right-2 text-gray-300 group-hover:text-brass transition" aria-hidden="true">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                        </span>
+                        <span class="flex flex-col h-full justify-start">
+                            <span class="h-64 w-full flex items-start justify-center">
+                                <img src="images/eame_medalv2.png" alt="European–African–Middle Eastern Campaign Medal" width="224" height="474" loading="lazy" class="max-h-56 w-auto drop-shadow-md filter contrast-110 object-contain h-full">
+                            </span>
+                            <span class="text-center pt-4 block">
+                                <span class="block font-bold text-ink text-xs md:text-sm leading-tight font-serif group-hover:text-brass transition-colors">European–African–Middle Eastern Campaign Medal</span>
+                                <span class="block text-[9px] uppercase tracking-wider text-gray-500 font-bold font-mono mt-3">2 Battle Stars</span>
+                            </span>
+                        </span>
+                    </button>
+
+                    <button type="button" data-award="victory" class="award-card text-left bg-white p-4 rounded-sm shadow-card cursor-pointer hover:shadow-xl hover:-translate-y-1 transition-all duration-300 group relative overflow-hidden border-b-4 border-transparent hover:border-red-600">
+                        <span class="absolute top-2 right-2 text-gray-300 group-hover:text-brass transition" aria-hidden="true">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                        </span>
+                        <span class="flex flex-col h-full justify-start">
+                            <span class="h-64 w-full flex items-start justify-center">
+                                <img src="images/wwii_medal.png" alt="WWII Victory Medal" width="112" height="237" loading="lazy" class="max-h-56 w-auto drop-shadow-md filter contrast-110 object-contain h-full">
+                            </span>
+                            <span class="text-center pt-4 block">
+                                <span class="block font-bold text-ink text-xs md:text-sm leading-tight font-serif group-hover:text-brass transition-colors">WWII Victory Medal</span>
+                            </span>
+                        </span>
+                    </button>
+
+                    <button type="button" data-award="occupation" class="award-card text-left bg-white p-4 rounded-sm shadow-card cursor-pointer hover:shadow-xl hover:-translate-y-1 transition-all duration-300 group relative overflow-hidden border-b-4 border-transparent hover:border-black">
+                        <span class="absolute top-2 right-2 text-gray-300 group-hover:text-brass transition" aria-hidden="true">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                        </span>
+                        <span class="flex flex-col h-full justify-start">
+                            <span class="h-64 w-full flex items-start justify-center">
+                                <img src="images/aoo.png" alt="Army of Occupation Medal" width="224" height="474" loading="lazy" class="max-h-56 w-auto drop-shadow-md filter contrast-110 object-contain h-full">
+                            </span>
+                            <span class="text-center pt-4 block">
+                                <span class="block font-bold text-ink text-xs md:text-sm leading-tight font-serif group-hover:text-brass transition-colors">Army of Occupation Medal</span>
+                                <span class="block text-[9px] uppercase tracking-wider text-gray-500 font-bold font-mono mt-3">Germany Clasp</span>
+                            </span>
+                        </span>
+                    </button>
+
+                    <button type="button" data-award="mua" class="award-card text-left bg-white p-4 rounded-sm shadow-card cursor-pointer hover:shadow-xl hover:-translate-y-1 transition-all duration-300 group relative overflow-hidden border-b-4 border-transparent hover:border-red-600">
+                        <span class="absolute top-2 right-2 text-gray-300 group-hover:text-brass transition" aria-hidden="true">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                        </span>
+                        <span class="flex flex-col h-full justify-start">
+                            <span class="h-32 w-full flex items-start justify-center">
+                                <img src="images/mua.jpeg" alt="Meritorious Service Unit Plaque" width="150" height="150" loading="lazy" class="max-h-24 w-auto drop-shadow-md filter contrast-110 object-contain h-full">
+                            </span>
+                            <span class="text-center pt-4 block">
+                                <span class="block font-bold text-ink text-xs md:text-sm leading-tight font-serif group-hover:text-brass transition-colors">Meritorious Service Unit Plaque</span>
+                                <span class="block text-[9px] uppercase tracking-wider text-gray-500 font-bold font-mono mt-3">257th Engineers</span>
+                            </span>
+                        </span>
+                    </button>
+
+                    <button type="button" data-award="driver" class="award-card text-left bg-white p-4 rounded-sm shadow-card cursor-pointer hover:shadow-xl hover:-translate-y-1 transition-all duration-300 group relative overflow-hidden border-b-4 border-transparent hover:border-gray-500">
+                        <span class="absolute top-2 right-2 text-gray-300 group-hover:text-brass transition" aria-hidden="true">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                        </span>
+                        <span class="flex flex-col h-full justify-start">
+                            <span class="h-32 w-full flex items-start justify-center">
+                                <img src="images/driver.png" alt="Driver &amp; Mechanic Badge" width="165" height="165" loading="lazy" class="max-h-24 w-auto drop-shadow-md filter contrast-110 object-contain h-full">
+                            </span>
+                            <span class="text-center pt-4 block">
+                                <span class="block font-bold text-ink text-xs md:text-sm leading-tight font-serif group-hover:text-brass transition-colors">Driver &amp; Mechanic Badge</span>
+                                <span class="block text-[9px] uppercase tracking-wider text-gray-500 font-bold font-mono mt-3">Driver-W Bar</span>
+                            </span>
+                        </span>
+                    </button>
+
+                    <button type="button" data-award="marksman" class="award-card text-left bg-white p-4 rounded-sm shadow-card cursor-pointer hover:shadow-xl hover:-translate-y-1 transition-all duration-300 group relative overflow-hidden border-b-4 border-transparent hover:border-gray-500">
+                        <span class="absolute top-2 right-2 text-gray-300 group-hover:text-brass transition" aria-hidden="true">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                        </span>
+                        <span class="flex flex-col h-full justify-start">
+                            <span class="h-32 w-full flex items-start justify-center">
+                                <img src="images/marksman.png" alt="Marksman Badge" width="165" height="165" loading="lazy" class="max-h-24 w-auto drop-shadow-md filter contrast-110 object-contain h-full">
+                            </span>
+                            <span class="text-center pt-4 block">
+                                <span class="block font-bold text-ink text-xs md:text-sm leading-tight font-serif group-hover:text-brass transition-colors">Marksman Badge</span>
+                                <span class="block text-[9px] uppercase tracking-wider text-gray-500 font-bold font-mono mt-3">Rifle Bar</span>
+                            </span>
+                        </span>
+                    </button>
+
+                    <button type="button" data-award="rupturedduck" class="award-card text-left bg-white p-4 rounded-sm shadow-card cursor-pointer hover:shadow-xl hover:-translate-y-1 transition-all duration-300 group relative overflow-hidden border-b-4 border-transparent hover:border-brass">
+                        <span class="absolute top-2 right-2 text-gray-300 group-hover:text-brass transition" aria-hidden="true">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                        </span>
+                        <span class="flex flex-col h-full justify-start">
+                            <span class="h-32 w-full flex items-start justify-center">
+                                <img src="images/ruptured_duck.png" alt="WWII Honorable Discharge Lapel Button" width="165" height="165" loading="lazy" class="max-h-24 w-auto drop-shadow-md filter contrast-110 object-contain h-full">
+                            </span>
+                            <span class="text-center pt-4 block">
+                                <span class="block font-bold text-ink text-xs md:text-sm leading-tight font-serif group-hover:text-brass transition-colors">WWII Honorable Discharge</span>
+                                <span class="block text-[9px] uppercase tracking-wider text-gray-500 font-bold font-mono mt-3">Ruptured Duck</span>
+                            </span>
+                        </span>
+                    </button>
+
+                    <button type="button" data-award="overseasbars" class="award-card text-left bg-white p-4 rounded-sm shadow-card cursor-pointer hover:shadow-xl hover:-translate-y-1 transition-all duration-300 group relative overflow-hidden border-b-4 border-transparent hover:border-od-green">
+                        <span class="absolute top-2 right-2 text-gray-300 group-hover:text-brass transition" aria-hidden="true">
+                            <svg xmlns="http://www.w3.org/2000/svg" class="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/></svg>
+                        </span>
+                        <span class="flex flex-col h-full justify-start">
+                            <span class="h-32 w-full flex items-start justify-center">
+                                <img src="images/overseas_bar.png" alt="Overseas Service Bars" width="165" height="165" loading="lazy" class="max-h-24 w-auto drop-shadow-md filter contrast-110 object-contain h-full">
+                            </span>
+                            <span class="text-center pt-4 block">
+                                <span class="block font-bold text-ink text-xs md:text-sm leading-tight font-serif group-hover:text-brass transition-colors">Overseas Service Bars</span>
+                                <span class="block text-[9px] uppercase tracking-wider text-gray-500 font-bold font-mono mt-3">3 Bars</span>
+                            </span>
+                        </span>
+                    </button>
+                </div>
+            </div>
+        </section>
+    </main>
 
     <footer class="bg-navy-dark text-gray-400 py-16 text-center border-t-8 border-brass">
         <div class="container mx-auto px-6">
-            <h4 class="text-brass font-serif font-bold text-lg mb-4">Paul F. Costa (1943-1945)</h4>
-            <div class="w-16 h-px bg-gray-700 mx-auto mb-6"></div>
-            <p class="text-xs font-mono opacity-60 leading-relaxed max-w-lg mx-auto">
-                All historical data compiled from National Archives & Records Administration (NARA) 
-                Morning Reports, Separation Qualification Record (Form 100), Discharge Documents (WD AGO 53-55), and 
+            <h2 class="text-brass font-serif font-bold text-lg mb-4">Paul F. Costa (1943–1945)</h2>
+            <div class="w-16 h-px bg-gray-700 mx-auto mb-6" aria-hidden="true"></div>
+            <p class="text-xs font-mono opacity-75 leading-relaxed max-w-lg mx-auto">
+                All historical data compiled from National Archives &amp; Records Administration (NARA)
+                Morning Reports, Separation Qualification Record (Form 100), Discharge Documents (WD AGO 53-55), and
                 Department of Veterans Affairs records.
             </p>
         </div>
     </footer>
 
-    <div id="modal" class="modal opacity-0 pointer-events-none fixed inset-0 z-[2000] flex items-center justify-center p-4">
-        <div class="modal-overlay absolute inset-0 bg-navy-dark opacity-80 backdrop-blur-sm" onclick="closeModal()"></div>
-        <div class="bg-paper w-full max-w-lg mx-auto rounded-sm shadow-2xl z-50 transform scale-95 transition-transform duration-200 border border-gray-300" id="modal-panel">
-            <div class="border-b-2 border-brass bg-paper-dark px-6 py-4 flex justify-between items-center">
-                <h3 class="text-xl font-serif font-bold text-ink" id="modal-title">Title</h3>
-                <button onclick="closeModal()" class="text-gray-500 hover:text-red-700 transition">
-                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+    <dialog id="award-dialog" class="award-dialog" closedby="any" aria-labelledby="modal-title">
+        <form method="dialog" id="award-dialog-form">
+            <div class="border-b-2 border-brass bg-paper-dark px-6 py-4 flex justify-between items-center gap-4">
+                <h1 class="text-xl font-serif font-bold text-ink" id="modal-title">Decoration Record</h1>
+                <button type="submit" value="close" aria-label="Close record" class="p-1 text-gray-600 hover:text-red-700 transition cursor-pointer">
+                    <svg xmlns="http://www.w3.org/2000/svg" class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
                         <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M6 18L18 6M6 6l12 12" />
                     </svg>
                 </button>
             </div>
-            
+
             <div class="p-8">
                 <div class="font-sans text-gray-800 leading-relaxed text-sm" id="modal-body"></div>
             </div>
 
             <div class="bg-paper-dark px-6 py-4 flex justify-end border-t border-gray-300">
-                 <button onclick="closeModal()" class="px-6 py-3 bg-navy-dark text-white text-xs font-bold uppercase tracking-wider hover:bg-black transition rounded-sm shadow-lg">Close Record</button>
+                <button type="submit" value="close" autofocus class="px-6 py-3 bg-navy-dark text-white text-xs font-bold uppercase tracking-wider hover:bg-black transition rounded-sm shadow-lg cursor-pointer">
+                    Close Record
+                </button>
             </div>
-        </div>
-    </div>
+        </form>
+    </dialog>
 
     <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js" crossorigin=""></script>
     <script>
+        // Scroll reveal (only animate when reduced motion is not requested)
         const revealElements = document.querySelectorAll('.reveal');
-        const revealObserver = new IntersectionObserver((entries) => {
-            entries.forEach((entry) => {
-                if(entry.isIntersecting) {
-                    entry.target.classList.add('active');
-                }
-            });
-        }, { threshold: 0.1 });
-        revealElements.forEach(el => revealObserver.observe(el));
+        if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
+            revealElements.forEach((el) => el.classList.add('active'));
+        } else {
+            const revealObserver = new IntersectionObserver((entries) => {
+                entries.forEach((entry) => {
+                    if (entry.isIntersecting) {
+                        entry.target.classList.add('active');
+                    }
+                });
+            }, { threshold: 0.1 });
+            revealElements.forEach((el) => revealObserver.observe(el));
+        }
 
-        var map = L.map('map', {
+        // Interactive Map
+        const map = L.map('map', {
             scrollWheelZoom: false,
-            zoomControl: false 
-        }).setView([50.0, 5.0], 5); 
+            zoomControl: false
+        }).setView([50.0, 5.0], 5);
         L.control.zoom({ position: 'topright' }).addTo(map);
 
         // Injected at deploy time by GitHub Actions from the CARTO_API_KEY repository secret
@@ -450,110 +523,232 @@
             maxZoom: 19
         }).addTo(map);
 
-        var locations = [
-            { id: 1, name: "Camp Lee, VA", date: "Mar 22, 1943", unit: "QM School (Basic)", coords: [37.23, -77.33] },
-            { id: 2, name: "Greenville AAB, SC", date: "Jul 31, 1943", unit: "52nd Station Comp Sq", coords: [34.75, -82.37] },
-            { id: 3, name: "Watton, England", date: "Jan 8, 1944", unit: "52nd Station Comp Sq", coords: [52.57, 0.82] },
-            { id: 4, name: "Coulommiers, France", date: "Oct 19, 1944", unit: "19th Mobile R&R Sq", coords: [48.81, 3.08] },
-            { id: 5, name: "Valenciennes, France", date: "Nov 11, 1944", unit: "19th Mobile R&R Sq", coords: [50.35, 3.52] },
-            { id: 6, name: "Tidworth, England", date: "Feb 27, 1945", unit: "12th Reinf Depot", coords: [51.23, -1.66] },
-            { id: 7, name: "Thaon, France", date: "May 2, 1945", unit: "2nd Reinf Depot", coords: [48.25, 6.42] },
-            { id: 8, name: "Wassertrüdingen, Germany", date: "May 3, 1945", unit: "257th Eng. Combat Bn", coords: [49.04, 10.60] },
-            { id: 9, name: "Nördlingen, Germany", date: "May 31, 1945", unit: "257th Eng. Combat Bn", coords: [48.85, 10.49] },
-            { id: 10, name: "Sulzbach, Germany", date: "Jun 29, 1945", unit: "257th Eng. Combat Bn", coords: [49.50, 11.74] },
-            { id: 11, name: "Fort Belvoir, VA", date: "Nov 16, 1945", unit: "Separation Center", coords: [38.71, -77.14] }
+        const locations = [
+            { id: 1, region: 'us', name: 'Camp Lee, VA', date: 'Mar 22, 1943', unit: 'QM School (Basic)', coords: [37.23, -77.33] },
+            { id: 2, region: 'us', name: 'Greenville AAB, SC', date: 'Jul 31, 1943', unit: '52nd Station Comp Sq', coords: [34.75, -82.37] },
+            { id: 3, region: 'europe', name: 'Watton, England', date: 'Jan 8, 1944', unit: '52nd Station Comp Sq', coords: [52.57, 0.82] },
+            { id: 4, region: 'europe', name: 'Coulommiers, France', date: 'Oct 19, 1944', unit: '19th Mobile R&R Sq', coords: [48.81, 3.08] },
+            { id: 5, region: 'europe', name: 'Valenciennes, France', date: 'Nov 11, 1944', unit: '19th Mobile R&R Sq', coords: [50.35, 3.52] },
+            { id: 6, region: 'europe', name: 'Tidworth, England', date: 'Feb 27, 1945', unit: '12th Reinf Depot', coords: [51.23, -1.66] },
+            { id: 7, region: 'europe', name: 'Thaon, France', date: 'May 2, 1945', unit: '2nd Reinf Depot', coords: [48.25, 6.42] },
+            { id: 8, region: 'europe', name: 'Wassertrüdingen, Germany', date: 'May 3, 1945', unit: '257th Eng. Combat Bn', coords: [49.04, 10.60] },
+            { id: 9, region: 'europe', name: 'Nördlingen, Germany', date: 'May 31, 1945', unit: '257th Eng. Combat Bn', coords: [48.85, 10.49] },
+            { id: 10, region: 'europe', name: 'Sulzbach, Germany', date: 'Jun 29, 1945', unit: '257th Eng. Combat Bn', coords: [49.50, 11.74] },
+            { id: 11, region: 'us', name: 'Fort Belvoir, VA', date: 'Nov 16, 1945', unit: 'Separation Center', coords: [38.71, -77.14] }
         ];
 
-        var latlngs = locations.map(loc => loc.coords);
-        var polyline = L.polyline(latlngs, {
-            color: '#b38b4d', weight: 3, opacity: 1, dashArray: '10, 10', lineCap: 'round', className: 'path-flow'
+        const polyline = L.polyline(locations.map((loc) => loc.coords), {
+            color: '#b38b4d',
+            weight: 3,
+            opacity: 1,
+            dashArray: '10, 10',
+            lineCap: 'round'
         }).addTo(map);
 
-        locations.forEach(function(loc) {
-            var numberIcon = L.divIcon({
+        const markersById = new Map();
+        locations.forEach((loc) => {
+            const numberIcon = L.divIcon({
                 className: 'bg-transparent',
-                html: `<div class="number-icon w-8 h-8 rounded-full bg-navy-dark text-white border-2 border-brass flex items-center justify-center font-bold font-mono shadow-md z-50">${loc.id}</div>`,
-                iconSize: [32, 32], iconAnchor: [16, 16], popupAnchor: [0, -16]
+                html: `<div class="number-icon w-8 h-8">${loc.id}</div>`,
+                iconSize: [32, 32],
+                iconAnchor: [16, 16],
+                popupAnchor: [0, -16]
             });
-            var popupContent = `<div class="text-center font-sans p-2"><div class="font-bold text-ink uppercase tracking-wide text-xs mb-1">${loc.name}</div><div class="text-brass font-bold font-mono text-[10px] mb-2">${loc.date}</div><div class="bg-gray-100 text-gray-600 text-[10px] p-1 rounded border border-gray-300">Unit: ${loc.unit}</div></div>`;
-            L.marker(loc.coords, { icon: numberIcon }).addTo(map).bindPopup(popupContent);
+            const popupContent = `<div class="text-center font-sans p-2"><div class="font-bold text-ink uppercase tracking-wide text-xs mb-1">${loc.name}</div><div class="text-brass font-bold font-mono text-[10px] mb-2">${loc.date}</div><div class="bg-gray-100 text-gray-600 text-[10px] p-1 rounded border border-gray-300">Unit: ${loc.unit}</div></div>`;
+            const marker = L.marker(loc.coords, {
+                icon: numberIcon,
+                riseOnHover: true,
+                riseOffset: 500
+            }).addTo(map).bindPopup(popupContent);
+            markersById.set(loc.id, marker);
         });
 
-        map.fitBounds(polyline.getBounds(), {padding: [50, 50]});
+        const fitRegion = (region) => {
+            const coords = region === 'all'
+                ? locations.map((loc) => loc.coords)
+                : locations.filter((loc) => loc.region === region).map((loc) => loc.coords);
+            map.fitBounds(L.latLngBounds(coords), { padding: [50, 50], maxZoom: region === 'all' ? 5 : 7 });
+        };
 
-        // Award Data
+        fitRegion('all');
+
+        const mapViewButtons = document.querySelectorAll('.map-view-btn');
+        const setActiveMapViewButton = (activeView) => {
+            mapViewButtons.forEach((btn) => {
+                const isActive = btn.dataset.mapView === activeView;
+                btn.setAttribute('aria-pressed', String(isActive));
+                btn.classList.toggle('bg-navy-dark', isActive);
+                btn.classList.toggle('text-paper', isActive);
+                btn.classList.toggle('border-brass', isActive);
+                btn.classList.toggle('bg-white', !isActive);
+                btn.classList.toggle('text-ink', !isActive);
+                btn.classList.toggle('border-gray-300', !isActive);
+            });
+        };
+
+        mapViewButtons.forEach((btn) => {
+            btn.addEventListener('click', () => {
+                const view = btn.dataset.mapView;
+                map.closePopup();
+                fitRegion(view);
+                setActiveMapViewButton(view);
+            });
+        });
+
+        // Timeline "View on Map" buttons
+        document.querySelectorAll('[data-map-stop]').forEach((btn) => {
+            btn.addEventListener('click', () => {
+                const stopId = Number(btn.dataset.mapStop);
+                const loc = locations.find((item) => item.id === stopId);
+                const marker = markersById.get(stopId);
+                if (!loc || !marker) return;
+
+                document.getElementById('service-map').scrollIntoView({
+                    behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'auto' : 'smooth',
+                    block: 'start'
+                });
+                setActiveMapViewButton(loc.region);
+                map.setView(loc.coords, 7, {
+                    animate: !window.matchMedia('(prefers-reduced-motion: reduce)').matches
+                });
+                marker.openPopup();
+            });
+        });
+
+        // Award Data & Native Modal Dialog
         const noteBox = (label, text) => `<div class="bg-archive-note-bg p-5 border-l-4 border-brass mt-6 shadow-sm"><p class="font-bold text-brass text-xs uppercase tracking-wider mb-2">${label}</p><p class="text-sm text-gray-700 leading-relaxed font-sans">${text}</p></div>`;
 
         const awardData = {
-            'eame': { 
-                title: 'European–African–Middle Eastern Campaign', 
-                body: `<p><strong>Criteria:</strong> Awarded to service members who performed military duty in the European Theater (to include North Africa and the Middle East) between Dec 7, 1941, and Mar 2, 1946.</p>${noteBox('Archive Note:', 'Discharge form (WD AGO 53-55) records 2 Bronze Battle Stars, signifying participation in the <strong>Rhineland</strong> and <strong>Central Europe</strong> campaigns.')}` 
+            eame: {
+                title: 'European–African–Middle Eastern Campaign',
+                body: `<p><strong>Criteria:</strong> Awarded to service members who performed military duty in the European Theater (to include North Africa and the Middle East) between Dec 7, 1941, and Mar 2, 1946.</p>${noteBox('Archive Note:', 'Discharge form (WD AGO 53-55) records 2 Bronze Battle Stars, signifying participation in the <strong>Rhineland</strong> and <strong>Central Europe</strong> campaigns.')}`
             },
-            'occupation': { 
-                title: 'Army of Occupation Medal', 
-                body: `<p><strong>Criteria:</strong> Awarded for service for 30 consecutive days in the occupation of Germany (May 9, 1945 – May 5, 1955).</p>${noteBox('Service Record:', 'Issued with the "Germany" Clasp. Served in the American Occupation Zone (Sulzbach/Marburg) immediately following V-E Day.')}` 
+            occupation: {
+                title: 'Army of Occupation Medal',
+                body: `<p><strong>Criteria:</strong> Awarded for service for 30 consecutive days in the occupation of Germany (May 9, 1945 – May 5, 1955).</p>${noteBox('Service Record:', 'Issued with the "Germany" Clasp. Served in the American Occupation Zone (Sulzbach/Marburg) immediately following V-E Day.')}`
             },
-            'goodconduct': { 
-                title: 'Good Conduct Medal', 
-                body: `<p><strong>Criteria:</strong> Awarded to any active-duty enlisted member of the United States military who completes three consecutive years of "honorable and faithful service" or one year of service during a time of war.</p>${noteBox('Archive Note:', 'Awarded for efficiency, honor, and fidelity. Completed 32 months of continuous active service.')}` 
+            goodconduct: {
+                title: 'Good Conduct Medal',
+                body: `<p><strong>Criteria:</strong> Awarded to any active-duty enlisted member of the United States military who completes three consecutive years of "honorable and faithful service" or one year of service during a time of war.</p>${noteBox('Archive Note:', 'Awarded for efficiency, honor, and fidelity. Completed 32 months of continuous active service.')}`
             },
-            'victory': { 
-                title: 'World War II Victory Medal', 
-                body: `<p><strong>Criteria:</strong> Awarded to any member of the United States military who served on active duty between December 7, 1941, and December 31, 1946.</p>${noteBox('Archive Note:', 'Recognizes active duty service during the World War II period.')}` 
+            victory: {
+                title: 'World War II Victory Medal',
+                body: `<p><strong>Criteria:</strong> Awarded to any member of the United States military who served on active duty between December 7, 1941, and December 31, 1946.</p>${noteBox('Archive Note:', 'Recognizes active duty service during the World War II period.')}`
             },
-            'americancampaign': { 
-                title: 'American Campaign Medal', 
-                body: `<p><strong>Criteria:</strong> Awarded to service members who performed military duty within the American Theater of Operations between December 7, 1941, and March 2, 1946.</p>${noteBox('Service Record:', 'Acknowledges service within CONUS (Continental United States) prior to departure for England in Jan 1944.')}` 
+            americancampaign: {
+                title: 'American Campaign Medal',
+                body: `<p><strong>Criteria:</strong> Awarded to service members who performed military duty within the American Theater of Operations between December 7, 1941, and March 2, 1946.</p>${noteBox('Service Record:', 'Acknowledges service within CONUS (Continental United States) prior to departure for England in Jan 1944.')}`
             },
-            'driver': { 
-                title: 'Driver & Mechanic Badge', 
-                body: `<p><strong>Criteria:</strong> Awarded to drivers and mechanics who demonstrate a high degree of skill in the operation and maintenance of military vehicles.</p>${noteBox('Qualification Record:', 'Qualified as Heavy Truck Driver (MOS 931). Qualification form states: "Drove Army vehicles from 4-ton trucks to 10-ton semi trailers. Hauled rations on long hauls from England to Scotland."')}` 
+            driver: {
+                title: 'Driver & Mechanic Badge',
+                body: `<p><strong>Criteria:</strong> Awarded to drivers and mechanics who demonstrate a high degree of skill in the operation and maintenance of military vehicles.</p>${noteBox('Qualification Record:', 'Qualified as Heavy Truck Driver (MOS 931). Qualification form states: "Drove Army vehicles from 4-ton trucks to 10-ton semi trailers. Hauled rations on long hauls from England to Scotland."')}`
             },
-            'marksman': { 
-                title: 'Marksman Badge', 
-                body: `<p><strong>Criteria:</strong> Awarded to soldiers who obtain a qualifying score in a prescribed weapon course.</p>${noteBox('Qualification Record:', 'Qualified with the Service Rifle (M1 Garand) at basic training.')}` 
+            marksman: {
+                title: 'Marksman Badge',
+                body: `<p><strong>Criteria:</strong> Awarded to soldiers who obtain a qualifying score in a prescribed weapon course.</p>${noteBox('Qualification Record:', 'Qualified with the Service Rifle (M1 Garand) at basic training.')}`
             },
-            'muc': { 
-                title: 'Meritorious Unit Commendation', 
-                body: `<div class="italic text-gray-500 mb-2 font-serif text-sm">"For exceptionally meritorious conduct in the performance of outstanding services for at least six continuous months during the period of military operations against an armed enemy..."</div>${noteBox('Unit History:', 'The 257th Engineer Combat Battalion (H&S Company) distinguished itself during the Rhineland campaign, maintaining vital supply routes and bridges under combat conditions.')}` 
+            rupturedduck: {
+                title: 'WWII Honorable Discharge',
+                body: `<p><strong>Criteria:</strong> Issued to all military personnel who were honorably discharged from service during World War II.</p>${noteBox('Historical Context:', 'Officially known as the Honorable Service Lapel Button. This gold-colored lapel pin allowed newly discharged veterans to wear their uniform for up to 30 days while traveling home, signifying they were no longer engaged in active duty.')}`
             },
-            'rupturedduck': { 
-                title: 'WWII Honorable Discharge', 
-                body: `<p><strong>Criteria:</strong> Issued to all military personnel who were honorably discharged from service during World War II.</p>${noteBox('Historical Context:', 'Officially known as the Honorable Service Lapel Button. This gold-colored lapel pin allowed newly discharged veterans to wear their uniform for up to 30 days while traveling home, signifying they were no longer engaged in active duty.')}` 
+            overseasbars: {
+                title: 'Army Overseas Service Bars',
+                body: `<p><strong>Criteria:</strong> A cloth bar worn on the left sleeve of the uniform tunic, representing six months of active service outside the continental United States in a theater of operations.</p>${noteBox('Service Record:', 'Based on overseas service from Jan 1944 to Nov 1945 (approx. 22 months), authorized 3 Overseas Service Bars.')}`
             },
-            'overseasbars': { 
-                title: 'Army Overseas Service Bars', 
-                body: `<p><strong>Criteria:</strong> A cloth bar worn on the left sleeve of the uniform tunic, representing six months of active service outside the continental United States in a theater of operations.</p>${noteBox('Service Record:', 'Based on overseas service from Jan 1944 to Nov 1945 (approx. 22 months), authorized 3 Overseas Service Bars.')}` 
-            },
-            'mua': {
+            mua: {
                 title: 'Meritorious Service Unit Plaque',
                 body: `<p><strong>Criteria:</strong> Awarded to units for exceptionally meritorious conduct in performance of outstanding services for at least six months during the period of military operations against an armed enemy.</p>${noteBox('Unit History:', 'The 257th Engineer Combat Battalion was awarded the Meritorious Service Unit Plaque for its superior performance in maintaining supply lines and bridging operations during the advance into Germany.')}`
             }
         };
 
-        function openModal(awardKey) {
-            const modal = document.getElementById('modal');
-            const panel = document.getElementById('modal-panel');
-            const title = document.getElementById('modal-title');
-            const body = document.getElementById('modal-body');
-            
-            if(awardData[awardKey]) {
-                title.innerHTML = awardData[awardKey].title;
-                body.innerHTML = awardData[awardKey].body;
-                modal.classList.remove('opacity-0', 'pointer-events-none');
-                panel.classList.replace('scale-95', 'scale-100');
-                document.body.classList.add('modal-active');
+        const dialog = document.getElementById('award-dialog');
+        const dialogForm = document.getElementById('award-dialog-form');
+        const modalTitle = document.getElementById('modal-title');
+        const modalBody = document.getElementById('modal-body');
+
+        let supportsDisplayTransition;
+        function canTransitionDisplay() {
+            if (supportsDisplayTransition !== undefined) return supportsDisplayTransition;
+            if (!window.CSS?.supports?.('transition-behavior', 'allow-discrete') || !document.body) {
+                return false;
             }
+            const probe = document.createElement('div');
+            probe.style.cssText = 'transition: display 1s allow-discrete !important; display: block;';
+            document.body.appendChild(probe);
+            getComputedStyle(probe).display;
+            probe.style.display = 'none';
+            supportsDisplayTransition = getComputedStyle(probe).display === 'block';
+            probe.remove();
+            return supportsDisplayTransition;
         }
-        function closeModal() {
-            const modal = document.getElementById('modal');
-            const panel = document.getElementById('modal-panel');
-            modal.classList.add('opacity-0', 'pointer-events-none');
-            panel.classList.replace('scale-100', 'scale-95');
-            document.body.classList.remove('modal-active');
+
+        function supportsTopLayerExit() {
+            return Boolean(window.CSS?.supports?.('overlay', 'auto') && canTransitionDisplay());
         }
-        document.addEventListener('keydown', function(event){
-            if(event.key === "Escape"){ closeModal(); }
+
+        async function closeDialogSmoothly() {
+            if (!dialog.open) return;
+            if (!supportsTopLayerExit()) {
+                if (dialog.hasAttribute('data-closing')) return;
+                dialog.setAttribute('data-closing', '');
+                const animations = dialog.getAnimations({ subtree: true });
+                if (animations.length > 0) {
+                    await Promise.race([
+                        Promise.allSettled(animations.map((a) => a.finished)),
+                        new Promise((resolve) => setTimeout(resolve, 600))
+                    ]);
+                }
+                if (!dialog.hasAttribute('data-closing')) return;
+                dialog.removeAttribute('data-closing');
+            }
+            dialog.close();
+        }
+
+        dialog.addEventListener('cancel', (event) => {
+            if (!supportsTopLayerExit()) {
+                event.preventDefault();
+                closeDialogSmoothly();
+            }
+        });
+
+        dialogForm.addEventListener('submit', (event) => {
+            if (!supportsTopLayerExit()) {
+                event.preventDefault();
+                closeDialogSmoothly();
+            }
+        });
+
+        dialog.addEventListener('close', () => {
+            dialog.removeAttribute('data-closing');
+            dialog.returnValue = '';
+        });
+
+        // Light-dismiss fallback for browsers without native closedby="any" (e.g., Safari)
+        if (!('closedBy' in HTMLDialogElement.prototype)) {
+            const isOutsideDialog = (e) => {
+                const r = dialog.getBoundingClientRect();
+                return e.clientX < r.left || e.clientX > r.right || e.clientY < r.top || e.clientY > r.bottom;
+            };
+            let pressedOutside = false;
+            dialog.addEventListener('pointerdown', (e) => {
+                pressedOutside = isOutsideDialog(e);
+            });
+            dialog.addEventListener('pointerup', (e) => {
+                if (pressedOutside && isOutsideDialog(e)) {
+                    closeDialogSmoothly();
+                }
+            });
+        }
+
+        document.querySelectorAll('[data-award]').forEach((btn) => {
+            btn.addEventListener('click', () => {
+                const entry = awardData[btn.dataset.award];
+                if (!entry) return;
+                dialog.removeAttribute('data-closing');
+                modalTitle.textContent = entry.title;
+                modalBody.innerHTML = entry.body;
+                dialog.showModal();
+            });
         });
     </script>
 </body>
