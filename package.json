@@ -1,0 +1,14 @@
+{
+  "name": "paul-costa-wwii-record",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Historical WWII service record of Paul F. Costa, U.S. Army 1943-1945.",
+  "scripts": {
+    "build:css": "tailwindcss -i src/styles.css -o _site/styles.css --minify",
+    "build": "node scripts/build.mjs"
+  },
+  "devDependencies": {
+    "@tailwindcss/cli": "^4.3.5",
+    "tailwindcss": "^4.3.5"
+  }
+}

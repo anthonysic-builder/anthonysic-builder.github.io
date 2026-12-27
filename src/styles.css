@@ -1,0 +1,242 @@
+@import "tailwindcss";
+
+@theme {
+  --color-paper: #f4f1ea;
+  --color-paper-dark: #e5e0d4;
+  --color-od-green: #4b5320;
+  --color-navy-dark: #1e293b;
+  --color-brass: #b38b4d;
+  --color-ink: #2c2c2c;
+  --color-archive-note-bg: #fcfbf7;
+
+  --font-serif: "Merriweather", Georgia, serif;
+  --font-sans: "Open Sans", system-ui, sans-serif;
+  --font-mono: "Courier Prime", ui-monospace, monospace;
+
+  --shadow-card: 0 10px 15px -3px rgb(0 0 0 / 0.1), 0 4px 6px -2px rgb(0 0 0 / 0.05);
+  --shadow-photo: 0 20px 25px -5px rgb(0 0 0 / 0.2), 0 10px 10px -5px rgb(0 0 0 / 0.04);
+  --shadow-medal: 0 4px 6px rgb(0 0 0 / 0.3);
+}
+
+@layer base {
+  html {
+    @media (prefers-reduced-motion: no-preference) {
+      scroll-behavior: smooth;
+    }
+  }
+
+  body {
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+  }
+
+  :where(a:any-link, button):focus-visible {
+    outline: 3px solid var(--color-brass);
+    outline-offset: 3px;
+  }
+}
+
+/* Visually hidden utility (opt-out on focus for skip links) */
+.visually-hidden:where(:not(:focus-within, :active)) {
+  position: absolute !important;
+  clip-path: inset(50%) !important;
+  overflow: hidden !important;
+  width: 1px !important;
+  height: 1px !important;
+  margin: -1px !important;
+  padding: 0 !important;
+  border: 0 !important;
+  white-space: nowrap !important;
+}
+
+.skip-link:focus-visible {
+  position: fixed;
+  top: 0.75rem;
+  left: 0.75rem;
+  z-index: 100;
+  padding: 0.625rem 1rem;
+  background-color: var(--color-paper);
+  color: var(--color-navy-dark);
+  border: 2px solid var(--color-brass);
+  border-radius: 2px;
+  font-family: var(--font-mono);
+  font-size: 0.75rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.08em;
+  box-shadow: 0 10px 20px rgb(0 0 0 / 0.25);
+}
+
+/* Subtle inline grain texture for hero header (no external asset dependency) */
+.hero-grain {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='%23ffffff' fill-opacity='0.35'%3E%3Ccircle cx='12' cy='18' r='1'/%3E%3Ccircle cx='48' cy='10' r='0.8'/%3E%3Ccircle cx='86' cy='26' r='1'/%3E%3Ccircle cx='108' cy='62' r='0.8'/%3E%3Ccircle cx='28' cy='58' r='0.9'/%3E%3Ccircle cx='66' cy='74' r='1'/%3E%3Ccircle cx='18' cy='102' r='0.8'/%3E%3Ccircle cx='94' cy='98' r='0.9'/%3E%3Ccircle cx='54' cy='112' r='0.7'/%3E%3C/g%3E%3C/svg%3E");
+}
+
+/* Photo Frame Style */
+.photo-frame {
+  background-color: #ffffff;
+  padding: 12px;
+  box-shadow: 0 10px 30px rgb(0 0 0 / 0.15);
+  transition: box-shadow 0.3s ease;
+
+  @media (prefers-reduced-motion: no-preference) {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+  }
+}
+
+.photo-frame:hover {
+  box-shadow: 0 20px 40px rgb(0 0 0 / 0.2);
+
+  @media (prefers-reduced-motion: no-preference) {
+    transform: scale(1.02);
+  }
+}
+
+/* Timeline Vertical Line */
+.timeline-line {
+  background-image: linear-gradient(#b38b4d 50%, rgb(255 255 255 / 0) 0%);
+  background-position: center;
+  background-size: 2px 30px;
+  background-repeat: repeat-y;
+  width: 2px;
+}
+
+/* Scroll Reveal Animation (opt-in only when reduced motion is not requested) */
+@media (prefers-reduced-motion: no-preference) {
+  .reveal {
+    opacity: 0;
+    transform: translateY(30px);
+    transition: opacity 0.8s cubic-bezier(0.5, 0, 0, 1), transform 0.8s cubic-bezier(0.5, 0, 0, 1);
+  }
+
+  .reveal.active {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+/* Vintage Map Effect */
+.vintage-map .leaflet-layer {
+  filter: grayscale(100%) sepia(20%) contrast(95%);
+  transition: filter 0.5s ease;
+}
+
+.vintage-map:hover .leaflet-layer {
+  filter: grayscale(0%) sepia(0%);
+}
+
+/* Custom Map Markers */
+.number-icon {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--color-navy-dark);
+  color: var(--color-brass);
+  border: 2px solid var(--color-brass);
+  border-radius: 9999px;
+  font-family: var(--font-mono);
+  font-weight: 700;
+  font-size: 14px;
+  box-shadow: 2px 2px 5px rgb(0 0 0 / 0.3);
+  transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease;
+}
+
+.number-icon:hover {
+  background-color: var(--color-brass);
+  color: var(--color-navy-dark);
+  cursor: pointer;
+
+  @media (prefers-reduced-motion: no-preference) {
+    transform: scale(1.1);
+  }
+}
+
+/* Map Popup Styling */
+.leaflet-popup-content-wrapper {
+  background: var(--color-paper);
+  border-radius: 2px;
+  border: 2px solid var(--color-brass);
+  padding: 0;
+  box-shadow: 4px 4px 0 rgb(0 0 0 / 0.2);
+}
+
+.leaflet-popup-content {
+  margin: 12px;
+  font-family: var(--font-sans);
+}
+
+.leaflet-popup-tip {
+  background: var(--color-brass);
+}
+
+/* Native Modal Dialog */
+dialog.award-dialog {
+  margin: auto;
+  padding: 0;
+  width: min(32rem, calc(100vw - 2rem));
+  max-height: calc(100dvh - 2rem);
+  overflow: auto;
+  border: 1px solid #d1d5db;
+  border-radius: 2px;
+  background-color: var(--color-paper);
+  color: var(--color-ink);
+  box-shadow: 0 25px 50px -12px rgb(0 0 0 / 0.35);
+  opacity: 0;
+  transition-property: opacity, transform, display, overlay;
+  transition-duration: 0.25s;
+  transition-timing-function: ease-out;
+  transition-behavior: allow-discrete;
+
+  @media (prefers-reduced-motion: no-preference) {
+    transform: scale(0.95);
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    transition-duration: 0.1s;
+  }
+}
+
+dialog.award-dialog:modal {
+  overscroll-behavior: contain;
+}
+
+dialog.award-dialog::backdrop {
+  overflow: hidden;
+  overscroll-behavior: contain;
+  background-color: rgb(30 41 59 / 0);
+  backdrop-filter: blur(0px);
+  transition-property: background-color, backdrop-filter, display, overlay;
+  transition-duration: 0.25s;
+  transition-timing-function: ease-out;
+  transition-behavior: allow-discrete;
+
+  @media (prefers-reduced-motion: reduce) {
+    transition-duration: 0.1s;
+  }
+}
+
+dialog.award-dialog[open]:where(:not([data-closing])) {
+  opacity: 1;
+
+  @starting-style {
+    opacity: 0;
+  }
+
+  @media (prefers-reduced-motion: no-preference) {
+    transform: scale(1);
+
+    @starting-style {
+      transform: scale(0.95);
+    }
+  }
+
+  &::backdrop {
+    background-color: rgb(30 41 59 / 0.8);
+    backdrop-filter: blur(4px);
+
+    @starting-style {
+      background-color: rgb(30 41 59 / 0);
+      backdrop-filter: blur(0px);
+    }
+  }
+}
